@@ -57,7 +57,7 @@ O dataset contém:
 
 Os atributos `N`, `P` e `K` representam razões do conteúdo de nutrientes no solo, sem unidade documentada; por isso, são tratados como índices numéricos, e não como concentrações físicas verificadas. A precipitação (`rainfall`) é expressa em milímetros (mm), mas não há período de referência documentado. Conforme a descrição de origem do conjunto, os dados foram construídos por aumento de dados a partir de bases de chuva, clima e fertilizantes disponíveis para a Índia; o procedimento de aumento não foi detalhado.
 
-**Licença do dataset:** Apache License 2.0, conforme informação verificada pela equipe na fonte em **27/11/2026**. Texto da licença: https://www.apache.org/licenses/LICENSE-2.0. A cópia do CSV não é redistribuída neste repositório.
+**Licença do dataset:** Apache License 2.0, conforme informação informada pela equipe após consulta à fonte em **27/11/2026**. Texto da licença: https://www.apache.org/licenses/LICENSE-2.0. A cópia do CSV não é redistribuída neste repositório.
 
 O CSV original não é incluído no repositório. Para reproduzir os experimentos, deve ser baixado diretamente da fonte.
 
@@ -121,7 +121,7 @@ python src/eda.py
 python src/eda_artigo.py
 ```
 
-A análise inclui estatísticas descritivas, distribuição das culturas, correlações e identificação de possíveis outliers pelo método IQR.
+A análise inclui estatísticas descritivas, distribuição das culturas, correlações e identificação de possíveis outliers pelo método IQR. O script `eda_artigo.py` gera figuras complementares para o artigo e apresenta a distribuição de outliers entre as culturas.
 
 Os registros extremos foram mantidos inicialmente, pois diferenças entre culturas podem produzir valores considerados extremos na distribuição geral.
 
@@ -150,15 +150,23 @@ O pré-processamento necessário é realizado dentro do pipeline, evitando ajust
 
 O `src/train.py` grava os relatórios, mas **preserva o modelo existente** em `models/model.joblib` por padrão. Para substituir intencionalmente o modelo publicado, utilize `python src/train.py --overwrite-model`, após verificar os resultados e criar um backup. O teste final não deve orientar novos ajustes de hiperparâmetros.
 
-### Relatórios
+### Relatórios e figuras do artigo
+
+Execute os comandos a partir da **raiz do projeto** (`AgroSmart-AI/`):
+
 ```powershell
 python src/report.py
-python src/error_analysis.py
-python src/figuras_resultados.py
 python src/verificar_modelo.py
+python src/figuras_resultados.py
 ```
 
-Os comandos devem ser executados **a partir da raiz do projeto** (`AgroSmart-AI/`). Os scripts complementares `eda_artigo.py`, `error_analysis.py`, `figuras_resultados.py` e `verificar_modelo.py` também podem ser utilizados para as análises e verificações específicas, conforme seus arquivos.
+- `report.py` gera a matriz de confusão, a importância por redução de impureza e `artigo/resultados/metricas_por_classe.csv`.
+- `verificar_modelo.py` avalia o pipeline salvo no conjunto de teste e grava `artigo/resultados/analise_erros.csv` e `artigo/resultados/importancia_permutacao.csv` (esta última calculada na validação).
+- `figuras_resultados.py` gera as figuras de matriz de confusão e comparação de importâncias usadas na seção de resultados do artigo.
+- `error_analysis.py` contém funções auxiliares importadas pelos dois scripts anteriores; **não é necessário executá-lo diretamente**.
+- `eda_artigo.py` complementa a EDA com gráficos para o artigo e uma análise de outliers pelo método IQR.
+
+Os resultados CSV são mantidos em `artigo/resultados/`, enquanto as imagens são salvas em `artigo/figuras/`.
 
 Para visualizar o CSV gerado pelo treinamento e atualizar o gráfico de comparação (sem retreinar):
 ```powershell
@@ -176,7 +184,7 @@ python src/plot_cv.py
 | Random Forest | **0,992861** | **0,000918** |
 | SVM | 0,986948 | 0,003223 |
 
-O Random Forest apresentou o melhor desempenho de validação entre os modelos avaliados. Os desvios-padrão refletem três partições de validação cruzada. O relatório `artigo/comparacao_modelos_cv.csv` inclui também o F1-macro no conjunto de validação.
+O Random Forest apresentou o melhor desempenho entre os modelos avaliados. Os desvios-padrão refletem as três partições da validação cruzada. O relatório `artigo/resultados/comparacao_modelos_cv.csv` também contém o F1-macro no conjunto separado de validação.
 
 **Hiperparâmetros selecionados:**
 
@@ -200,7 +208,7 @@ Os erros observados foram:
 - 1 amostra de blackgram classificada como milho.
 - 1 amostra de arroz classificada como juta.
 
-### Importância dos atributos
+### Importância dos atributos por redução de impureza
 
 | Atributo | Importância |
 |---|---:|
@@ -212,9 +220,9 @@ Os erros observados foram:
 | Temperatura | 0,072392 |
 | pH | 0,055254 |
 
-Essas importâncias foram calculadas por redução de impureza no Random Forest e não demonstram relações causais.
+Os valores acima foram calculados por **redução de impureza** no Random Forest. A análise complementar de **importância por permutação**, calculada no conjunto de validação com queda no F1-macro, está em `artigo/resultados/importancia_permutacao.csv` e é comparada visualmente em `artigo/figuras/fig4_importancias.png`. As duas medidas têm interpretações distintas e não demonstram causalidade.
 
-Os resultados apresentados foram obtidos experimentalmente no conjunto de dados utilizado. Não representam garantia de desempenho em propriedades agrícolas reais.
+Os resultados apresentados foram obtidos experimentalmente no conjunto de dados utilizado. Não representam garantia de desempenho em propriedades agrícolas reais. A elevada acurácia deve ser interpretada considerando a origem do conjunto, construído por aumento de dados; não houve avaliação externa em dados coletados diretamente em propriedades agrícolas.
 
 ## 7. Testes automatizados
 
@@ -226,7 +234,7 @@ O projeto inclui testes para verificar:
 - Rejeição de colunas ausentes.
 - Validação de pH e umidade.
 - Tratamento de valores inválidos ou ausentes.
-- Avisos para entradas fora das faixas de treinamento.
+- Avisos para entradas fora das faixas observadas no conjunto de dados.
 - Consistência das colunas e métricas no CSV de comparação dos modelos.
 - Verificação do melhor F1-macro médio de validação cruzada entre os modelos.
 
@@ -248,19 +256,19 @@ AgroSmart-AI/
 │   ├── main.py
 │   └── validation.py
 ├── artigo/
-│   ├── figuras/
-│   ├── comparacao_modelos_cv.csv
-│   └── metricas_por_classe.csv
+│   ├── figuras/                 # Gráficos, arquitetura e telas do artigo
+│   └── resultados/
+│       ├── analise_erros.csv
+│       ├── comparacao_modelos_cv.csv
+│       ├── importancia_permutacao.csv
+│       └── metricas_por_classe.csv
 ├── data/
-│   └── Crop_recommendation.csv
+│   └── Crop_recommendation.csv # Arquivo local, não versionado
 ├── models/
 │   └── model.joblib
 ├── notebooks/
 │   └── analise_exploratoria_agrosmart.ipynb
-├── resultados/
-│   ├── analise_erros.csv
-│   └── importancia_permutacao.csv
-├── secoes/
+├── secoes/                     # Rascunhos e material de apoio ao artigo
 ├── src/
 │   ├── inspect_data.py
 │   ├── eda.py
@@ -278,10 +286,10 @@ AgroSmart-AI/
 │   └── test_reports.py
 ├── requirements.txt
 ├── .gitignore
-└── README.md 
+└── README.md
 ```
 
-O arquivo CSV permanece local e deve ser obtido pelo usuário na fonte original. O caminho mostrado em `data/` é necessário para treinamento e análise, mas o CSV não é versionado no GitHub.
+O arquivo `data/Crop_recommendation.csv` deve ser baixado da fonte original e mantido localmente: **não está versionado no GitHub**. Os arquivos de `artigo/resultados/` contêm os CSVs de apoio às análises, e `artigo/figuras/` reúne as imagens utilizadas no artigo. A pasta `secoes/` reúne rascunhos e documentos de apoio à redação científica.
 
 ## 9. Limitações e considerações éticas
 
