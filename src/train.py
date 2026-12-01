@@ -26,7 +26,7 @@ parser.add_argument(
 args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "artigo"
+OUTPUT = ROOT / "artigo" / "resultados"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(ROOT / "data" / "Crop_recommendation.csv")
