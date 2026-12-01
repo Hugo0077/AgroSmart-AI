@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 
-CSV_PATH = ROOT / "artigo" / "comparacao_modelos_cv.csv"
+CSV_PATH = ROOT / "artigo" / "resultados" / "comparacao_modelos_cv.csv"
 OUTPUT = ROOT / "artigo" / "figuras"
 
 OUTPUT.mkdir(parents=True, exist_ok=True)

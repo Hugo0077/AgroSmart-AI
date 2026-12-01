@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "artigo" / "comparacao_modelos_cv.csv"
+REPORT = ROOT / "artigo" / "resultados" / "comparacao_modelos_cv.csv"
 REQUIRED = ["Modelo", "F1_macro_media_CV", "F1_macro_desvio_CV",
             "F1_macro_validacao", "Melhores_parametros"]
 

@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split
 from error_analysis import analisar_erros, importancia_por_permutacao
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artigo"
+OUT = ROOT / "artigo" / "resultados"
 OUT.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(ROOT / "data" / "Crop_recommendation.csv")

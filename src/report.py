@@ -81,7 +81,7 @@ report = classification_report(
 )
 
 pd.DataFrame(report).T.to_csv(
-    ROOT / "artigo" / "metricas_por_classe.csv"
+    ROOT / "artigo" / "resultados" / "metricas_por_classe.csv"
 )
 
 print("Acurácia:", accuracy_score(y_test, predictions))
