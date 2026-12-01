@@ -55,9 +55,9 @@ O dataset contém:
 | rainfall | Precipitação em mm |
 | label | Cultura agrícola — variável-alvo |
 
-As unidades de N, P e K, assim como o período de referência da precipitação, precisam de confirmação documental.
+Os atributos `N`, `P` e `K` representam razões do conteúdo de nutrientes no solo, sem unidade documentada; por isso, são tratados como índices numéricos, e não como concentrações físicas verificadas. A precipitação (`rainfall`) é expressa em milímetros (mm), mas não há período de referência documentado. Conforme a descrição de origem do conjunto, os dados foram construídos por aumento de dados a partir de bases de chuva, clima e fertilizantes disponíveis para a Índia; o procedimento de aumento não foi detalhado.
 
-**Licença do dataset:** confirmar na página original do Kaggle e registrar a versão consultada antes da entrega. A cópia do CSV não é redistribuída neste repositório.
+**Licença do dataset:** Apache License 2.0, conforme informação verificada pela equipe na fonte em **27/11/2026**. Texto da licença: https://www.apache.org/licenses/LICENSE-2.0. A cópia do CSV não é redistribuída neste repositório.
 
 O CSV original não é incluído no repositório. Para reproduzir os experimentos, deve ser baixado diretamente da fonte.
 
@@ -110,7 +110,7 @@ http://localhost:8501
 
 A interface permite informar os sete atributos e apresenta a cultura prevista, sua probabilidade estimada, as três culturas mais prováveis e a importância global dos atributos do modelo.
 
-O sistema também valida entradas e apresenta avisos quando os dados informados estão fora das faixas observadas no treinamento.
+O sistema também valida entradas e apresenta avisos quando os dados informados estão fora das faixas observadas no conjunto de dados.
 
 ## 5. Reproduzir os experimentos
 
@@ -118,6 +118,7 @@ O sistema também valida entradas e apresenta avisos quando os dados informados 
 ```powershell
 python src/inspect_data.py
 python src/eda.py
+python src/eda_artigo.py
 ```
 
 A análise inclui estatísticas descritivas, distribuição das culturas, correlações e identificação de possíveis outliers pelo método IQR.
@@ -152,7 +153,12 @@ O `src/train.py` grava os relatórios, mas **preserva o modelo existente** em `m
 ### Relatórios
 ```powershell
 python src/report.py
+python src/error_analysis.py
+python src/figuras_resultados.py
+python src/verificar_modelo.py
 ```
+
+Os comandos devem ser executados **a partir da raiz do projeto** (`AgroSmart-AI/`). Os scripts complementares `eda_artigo.py`, `error_analysis.py`, `figuras_resultados.py` e `verificar_modelo.py` também podem ser utilizados para as análises e verificações específicas, conforme seus arquivos.
 
 Para visualizar o CSV gerado pelo treinamento e atualizar o gráfico de comparação (sem retreinar):
 ```powershell
@@ -239,32 +245,40 @@ A versão anterior da suíte também foi executada em um segundo ambiente virtua
 ```text
 AgroSmart-AI/
 ├── app/
-│   ├── main.py
-│   └── validation.py
+│   ├── main.py
+│   └── validation.py
 ├── artigo/
-│   ├── figuras/
-│   ├── comparacao_modelos_cv.csv
-│   └── metricas_por_classe.csv
+│   ├── figuras/
+│   ├── comparacao_modelos_cv.csv
+│   └── metricas_por_classe.csv
 ├── data/
-│   └── Crop_recommendation.csv
+│   └── Crop_recommendation.csv
 ├── models/
-│   └── model.joblib
+│   └── model.joblib
 ├── notebooks/
-│   └── analise_exploratoria_agrosmart.ipynb
+│   └── analise_exploratoria_agrosmart.ipynb
+├── resultados/
+│   ├── analise_erros.csv
+│   └── importancia_permutacao.csv
+├── secoes/
 ├── src/
-│   ├── inspect_data.py
-│   ├── eda.py
-│   ├── train.py
-│   ├── report.py
-│   ├── cv_report.py
-│   └── plot_cv.py
+│   ├── inspect_data.py
+│   ├── eda.py
+│   ├── eda_artigo.py
+│   ├── train.py
+│   ├── report.py
+│   ├── cv_report.py
+│   ├── plot_cv.py
+│   ├── error_analysis.py
+│   ├── verificar_modelo.py
+│   └── figuras_resultados.py
 ├── tests/
-│   ├── test_pipeline.py
-│   ├── test_validation.py
+│   ├── test_pipeline.py
+│   ├── test_validation.py
 │   └── test_reports.py
 ├── requirements.txt
 ├── .gitignore
-└── README.md
+└── README.md 
 ```
 
 O arquivo CSV permanece local e deve ser obtido pelo usuário na fonte original. O caminho mostrado em `data/` é necessário para treinamento e análise, mas o CSV não é versionado no GitHub.
@@ -274,6 +288,7 @@ O arquivo CSV permanece local e deve ser obtido pelo usuário na fonte original.
 O AgroSmart AI foi desenvolvido para fins acadêmicos e apresenta limitações importantes:
 
 - O dataset não foi validado pelos autores deste projeto em propriedades agrícolas brasileiras.
+- Conforme a descrição de sua origem, foi construído por aumento de dados a partir de bases indianas de chuva, clima e fertilizantes, sem documentação de coleta em propriedades agrícolas específicas nem descrição detalhada do procedimento de aumento.
 - As previsões dependem dos padrões presentes no conjunto de dados.
 - Os resultados de teste não garantem generalização para regiões ou condições não representadas.
 - As probabilidades estimadas não foram submetidas a uma avaliação específica de calibração.
@@ -313,10 +328,3 @@ Projeto desenvolvido para a disciplina de Inteligência Artificial, período 202
 
 **Repositório:** https://github.com/Hugo0077/AgroSmart-AI
 
-## 13. Verificações antes da entrega
-
-- Confirmar versão e licença do dataset diretamente na fonte.
-- Executar `python -m pytest tests/ -q` após qualquer atualização.
-- Conferir a publicação no Streamlit Community Cloud e testar a previsão do arroz.
-- Inserir o link final do vídeo na seção 10.
-- Executar `python src/train.py` em uma instalação separada para confirmar a reprodução do treinamento, preservando o modelo publicado.
