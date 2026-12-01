@@ -21,3 +21,6 @@ data/*.csv
 
 # Arquivos temporários
 .DS_Store
+
+#arquivos de backup
+AgroSmart-AI-revisao.zip
