@@ -307,7 +307,7 @@ A utilização da ferramenta deve ser restrita a demonstrações e experimentos 
 
 ## 10. Vídeo de demonstração
 
-**Link:** a adicionar após a gravação.
+**Link:** https://youtu.be/X4s8h0rv7I8?si=pdsloLT0804ezbnp
 
 **Aplicação pública:** https://agrosmart-ai-v2.streamlit.app
 
@@ -330,7 +330,6 @@ Projeto desenvolvido para a disciplina de Inteligência Artificial, período 202
 **Equipe:** 
 
 - AYSLAN GUILHERME DA LUZ DIAS
-- PEDRO EDUARDO PINHO COIMBRA 
 - HUGO LEONARDO SILVA MATOS 
 - ROMULO DE SOUSA VALE
 
